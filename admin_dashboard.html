@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | IPL Prediction App</title>
+  <style>
+    :root{--bg:#0b1220;--card:#121a2b;--text:#e2e8f0;--muted:#94a3b8;--line:#22314b;--acc:#f59e0b;--good:#22c55e;--bad:#ef4444}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#08101c,#0b1220 40%,#0f172a);color:var(--text)}
+    .wrap{max-width:1280px;margin:0 auto;padding:24px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#16233c;color:#cbd5e1;font-size:.9rem}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .card{background:rgba(18,26,43,.95);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+    h1,h2,h3{margin:0 0 12px} p{margin:0 0 10px;color:var(--muted)}
+    label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:.92rem}
+    input,select,button{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #31415f;background:#0b1323;color:var(--text);font-size:1rem}
+    button{border:none;font-weight:700;cursor:pointer;margin-top:14px}
+    .primary{background:linear-gradient(90deg,#f59e0b,#fb7185)}
+    .secondary{background:#1e293b;border:1px solid #334155}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+    .stat{background:#0b1323;border:1px solid #22314b;border-radius:14px;padding:16px}
+    .num{font-size:1.6rem;font-weight:800;color:#fbbf24}
+    table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:14px}
+    th,td{padding:12px 10px;border-bottom:1px solid #22314b;text-align:left;font-size:.95rem}
+    th{color:#cbd5e1;background:#0d1628}
+    .badge{padding:6px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
+    .open{background:rgba(34,197,94,.15);color:#86efac}.locked{background:rgba(239,68,68,.15);color:#fca5a5}
+    @media (max-width: 980px){.grid,.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+    @media (max-width: 640px){.stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="pill">Admin Dashboard</div>
+        <h1>Match control and leaderboard</h1>
+      </div>
+      <div class="pill">Logged in as admin</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="muted">Total Users</div><div class="num">20</div></div>
+      <div class="stat"><div class="muted">Active Match</div><div class="num">1</div></div>
+      <div class="stat"><div class="muted">Predictions Open</div><div class="num">Yes</div></div>
+      <div class="stat"><div class="muted">Leaderboard</div><div class="num">Live</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Create / Update Match</h2>
+        <label>Team A</label>
+        <input type="text" value="CSK" />
+        <label>Team B</label>
+        <input type="text" value="MI" />
+        <label>Match Start Time</label>
+        <input type="datetime-local" />
+        <label>Status</label>
+        <select><option>OPEN</option><option>LOCKED</option><option>COMPLETED</option></select>
+        <button class="primary">Save Match</button>
+        <button class="secondary">Lock Predictions Now</button>
+        <button class="secondary">Unlock Predictions</button>
+      </div>
+
+      <div class="card">
+        <h2>Publish Result</h2>
+        <label>Toss Winner</label>
+        <select><option>CSK</option><option>MI</option></select>
+        <label>Match Winner</label>
+        <select><option>CSK</option><option>MI</option></select>
+        <label>Score Range</label>
+        <select><option>140-160</option><option>161-180</option><option>181-200</option></select>
+        <button class="primary">Save Result</button>
+        <p style="margin-top:10px">Saving results triggers score calculation and leaderboard refresh.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h2>Leaderboard</h2>
+      <table>
+        <thead><tr><th>#</th><th>User</th><th>Toss</th><th>Winner</th><th>Range</th><th>Points</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Yogesh</td><td>CSK</td><td>CSK</td><td>161-180</td><td>10</td><td><span class="badge open">LIVE</span></td></tr>
+          <tr><td>2</td><td>Rahul</td><td>MI</td><td>CSK</td><td>140-160</td><td>8</td><td><span class="badge open">LIVE</span></td></tr>
+          <tr><td>3</td><td>Priya</td><td>CSK</td><td>MI</td><td>181-200</td><td>7</td><td><span class="badge locked">LOCKED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>

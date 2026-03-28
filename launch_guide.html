@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>IPL Prediction App</title></head>
+<body>
+  <h1>🚀 IPL Prediction App - Launch Guide</h1>
+  <div style="max-width:800px;margin:40px auto;padding:20px;background:#1a1a2a;border-radius:12px">
+    <h2>1. Install Node.js</h2>
+    <p><a href="https://nodejs.org">Download Node.js 20+</a> (takes 2 minutes)</p>
+
+    <h2>2. Create project folder</h2>
+    <ol>
+      <li>Create folder: <code>IPL-Prediction-App</code></li>
+      <li>Save all downloaded HTML files in <code>/static</code> subfolder</li>
+      <li>Save <code>admin_backend.js</code> as <code>server.js</code></li>
+    </ol>
+
+    <h2>3. Run this in terminal</h2>
+    <pre style="background:#0f0f23;padding:16px;border-radius:8px;font-family:monospace">
+npm init -y
+npm install express jsonwebtoken bcryptjs cookie-parser cors dotenv
+npm install -D nodemon concurrently live-server
+    </pre>
+
+    <h2>4. Start the app</h2>
+    <pre style="background:#0f0f23;padding:16px;border-radius:8px;font-family:monospace">
+npm run dev
+    </pre>
+
+    <h2>5. Open in browser</h2>
+    <p><strong>Backend:</strong> http://localhost:5000<br>
+    <strong>Frontend:</strong> http://localhost:8080</p>
+
+    <h2>Admin Login</h2>
+    <p><strong>Email:</strong> admin@example.com<br>
+    <strong>Password:</strong> Admin@123</p>
+
+    <hr>
+    <p><em>All files work together. Backend handles login + users, frontend serves static pages.</em></p>
+  </div>
+</body>
+</html>

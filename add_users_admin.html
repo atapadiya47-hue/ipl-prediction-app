@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Users | IPL Prediction App Admin</title>
+  <style>
+    :root{--bg:#0b1220;--card:#121a2b;--text:#e2e8f0;--muted:#94a3b8;--line:#22314b;--acc:#f59e0b;--good:#22c55e}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#08101c,#0b1220 40%,#0f172a);color:var(--text)}
+    .wrap{max-width:800px;margin:0 auto;padding:24px}
+    .card{background:rgba(18,26,43,.95);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+    h1{margin:0 0 12px;font-size:1.8rem} p{margin:0 0 16px;color:var(--muted)}
+    label{display:block;margin:12px 0 6px;color:#cbd5e1;font-size:.92rem}
+    input,button{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #31415f;background:#0b1323;color:var(--text);font-size:1rem}
+    button{border:none;font-weight:700;cursor:pointer;margin-top:14px}
+    .primary{background:linear-gradient(90deg,#f59e0b,#fb7185)}
+    .secondary{background:#1e293b;border:1px solid #334155}
+    .users-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+    .user-card{background:#0b1323;border:1px solid #22314b;border-radius:14px;padding:16px}
+    .user-name{font-weight:700;margin-bottom:6px}
+    .user-email{color:#cbd5e1}
+    .user-role{padding:4px 8px;border-radius:999px;font-size:.82rem;background:rgba(34,197,94,.15);color:#86efac}
+    .bulk{padding:12px 16px;background:rgba(34,197,94,.1);border:1px solid #22c55e;border-radius:12px;margin:16px 0}
+    textarea{height:120px;resize:vertical}
+    .success{padding:12px 16px;background:rgba(34,197,94,.15);border:1px solid #22c55e;border-radius:12px;color:#86efac;margin-top:12px}
+    .copy-btn{background:#1e293b;border:1px solid #334155;padding:6px 12px;border-radius:8px;font-size:.85rem;cursor:pointer;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Add Users (20 total)</h1>
+      <p>Create user accounts for IPL prediction participants. Each user gets login credentials.</p>
+
+      <div class="bulk">
+        <h3>Bulk Add (Recommended)</h3>
+        <p>Copy-paste names, or use this command to generate 20 users:</p>
+        <textarea readonly>for i in {1..20}; do echo "User$i user$i@example.com UserPass$i"; done</textarea>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText(document.querySelector('textarea').value)">Copy Command</button>
+      </div>
+
+      <label for="name">Single User Name</label>
+      <input id="name" type="text" placeholder="Yogesh Hanchate" />
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="yogesh@example.com" />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="UserPass123" />
+      <button class="primary">Add User</button>
+      <button class="secondary">Reset All Users</button>
+
+      <div class="users-grid">
+        <div class="user-card">
+          <div class="user-name">Yogesh Hanchate</div>
+          <div class="user-email">yogesh@example.com</div>
+          <div class="user-role">user</div>
+        </div>
+        <div class="user-card">
+          <div class="user-name">Rahul Sharma</div>
+          <div class="user-email">rahul@example.com</div>
+          <div class="user-role">user</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
